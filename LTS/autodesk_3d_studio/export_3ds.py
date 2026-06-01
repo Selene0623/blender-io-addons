@@ -1623,9 +1623,9 @@ def save(operator, context, filepath="", collection="", scale_factor=1.0, use_sc
         EMPTYS.update(DUMMYS)
 
     if use_selection:
-        objects = [ob for ob in items if ob.type in object_filter and ob.visible_get(view_layer=layer) and ob.select_get(view_layer=layer)]
+        objects = [ob for ob in items if ob.type in object_filter and not ob.hide_viewport and ob.select]
     else:
-        objects = [ob for ob in items if ob.type in object_filter and ob.visible_get(view_layer=layer)]
+        objects = [ob for ob in items if ob.type in object_filter and not ob.hide_viewport]
 
     empty_objects = [ob for ob in objects if ob.type in EMPTYS]
     light_objects = [ob for ob in objects if ob.type == 'LIGHT']

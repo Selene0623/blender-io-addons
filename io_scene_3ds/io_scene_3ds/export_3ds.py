@@ -1718,12 +1718,12 @@ def save_3ds(context, filepath="", collection="", items=[], scale_factor=1.0, gl
         EMPTYS.update(DUMMYS)
 
     if use_selection and not use_invisible:
-        objects = [ob for ob in items if ob.type in object_filter and ob.visible_get(view_layer=layer) and ob.select_get(view_layer=layer)]
+        objects = [ob for ob in items if ob.type in object_filter and not ob.hide_viewport and ob.select]
     elif use_selection and use_invisible:
-        objects = [ob for ob in items if ob.type in object_filter and ob.select_get(view_layer=layer) or ob.hide_get(view_layer=layer) or
-                   not ob.visible_get(view_layer=layer) or ob.users_collection and ob.users_collection[0].hide_viewport]
+        objects = [ob for ob in items if ob.type in object_filter and ob.select or ob.hide_viewport or
+                   ob.hide_viewport or ob.users_collection and ob.users_collection[0].hide_viewport]
     elif not use_selection and not use_invisible:
-        objects = [ob for ob in items if ob.type in object_filter and ob.visible_get(view_layer=layer)]
+        objects = [ob for ob in items if ob.type in object_filter and not ob.hide_viewport]
     else:
         objects = [ob for ob in items if ob.type in object_filter]
 
